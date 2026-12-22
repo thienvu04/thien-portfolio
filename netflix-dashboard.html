@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111113">
+    <meta name="description" content="Explore how long selected titles stayed on the Netflix Top 10 and where they charted.">
+    <title>Netflix Top 10 + IMDb Dashboard — Thien Vu</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="assets/portfolio-demos.css">
+    <script src="script.js" defer></script>
+    <script src="assets/netflix-demo.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap nav-wrap"><a class="brand" href="index.html" aria-label="Thien Vu home"><span class="brand-mark">tv<span>✦</span></span><span>THIEN VU<span class="brand-sub">INFORMATION SYSTEMS & ANALYTICS</span></span></a>
+        <nav aria-label="Main navigation" id="navigation"><a href="index.html#about">About</a><a href="project.html">Work</a><a href="index.html#skills">Skills</a><a href="index.html#experience">Experience</a><a href="resume.html" >Résumé</a><a class="nav-contact" href="index.html#contact">Let’s connect <span>↗</span></a>
+        </nav>
+        <button class="menu-button" aria-expanded="false" aria-controls="navigation" aria-label="Open navigation"><span></span><span></span></button>
+      </div>
+    </header>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <main id="main" class="wrap demo">
+      <a class="text-link" href="project.html">← Back to Work</a>
+      <header class="demo-heading">
+        <span class="eyebrow">LSU COURSE PROJECT · STREAMING ANALYTICS</span>
+        <h1>Netflix Top 10 + <em>IMDb Dashboard</em></h1>
+        <p>What separates a lasting hit from a one-week spike? Explore 78 selected film and season entries across the global chart and 94 country charts from July 2021 through November 8, 2026.</p>
+      </header>
+      <noscript><p>Enable JavaScript to use the dashboard filters.</p></noscript>
+      <p id="netflix-loading" role="status">Loading the chart snapshot…</p>
+      <div id="netflix-demo" hidden>
+        <section class="demo-panel">
+          <h2>Explore the charts</h2>
+          <form id="netflix-filters" class="demo-controls">
+            <label class="demo-field" for="netflix-market">Market
+              <select name="market" id="netflix-market"><option value="global">Global</option></select>
+            </label>
+            <label class="demo-field" for="netflix-genre">Genre
+              <select name="genre" id="netflix-genre"><option value="">All genres</option></select>
+            </label>
+            <label class="demo-field" for="netflix-format">Format
+              <select name="format" id="netflix-format">
+                <option value="">Films and TV</option><option value="0">Film</option><option value="1">TV</option>
+              </select>
+            </label>
+            <label class="demo-field" for="netflix-year">Year
+              <select name="year" id="netflix-year">
+                <option value="">All years</option>
+                <option>2021</option>
+                <option>2022</option>
+                <option>2023</option>
+                <option>2024</option>
+                <option>2025</option>
+                <option>2026</option>
+              </select>
+            </label>
+            <label class="demo-field" for="netflix-title">Title or season
+              <input id="netflix-title" name="title" type="search" placeholder="e.g. Squid Game">
+            </label>
+            <label class="demo-field" for="netflix-sort">Rank by
+              <select name="sort" id="netflix-sort">
+                <option value="hours" id="netflix-sort-hours">Hours viewed</option>
+                <option value="weeks">Weeks in the Top 10</option>
+                <option value="firsts">Weeks at #1</option>
+              </select>
+            </label>
+          </form>
+          <div class="demo-actions">
+            <span id="netflix-scope" class="demo-note"></span>
+            <button class="demo-action" type="button" id="netflix-clear">Clear filters</button>
+          </div>
+          <dl class="demo-metrics demo-chart" aria-label="Filtered chart totals">
+            <div><dt>Films / seasons</dt><dd id="netflix-titles"></dd></div>
+            <div><dt>Top 10 appearances</dt><dd id="netflix-weeks"></dd></div>
+            <div><dt>#1 appearances</dt><dd id="netflix-firsts"></dd></div>
+            <div id="netflix-hours-metric"><dt>Hours viewed</dt><dd id="netflix-hours"></dd></div>
+          </dl>
+          <section class="demo-chart">
+            <h3 id="netflix-chart-title">Chart totals by year</h3>
+            <div id="netflix-year-bars" class="demo-bars"></div>
+          </section>
+          <div class="demo-table" role="region" aria-label="Ranked Netflix titles table" tabindex="0">
+            <table>
+              <thead>
+                <tr><th scope="col">Film or season</th><th scope="col">Genre group</th><th scope="col">Top 10 weeks</th><th scope="col">Peak rank</th><th scope="col">#1 weeks</th><th scope="col" id="netflix-hours-column">Hours viewed</th></tr>
+              </thead>
+              <tbody id="netflix-rows"></tbody>
+            </table>
+          </div>
+          <div class="demo-pager">
+            <button class="demo-action" type="button" id="netflix-previous">Previous</button>
+            <span id="netflix-page" role="status"></span>
+            <button class="demo-action" type="button" id="netflix-next">Next</button>
+          </div>
+        </section>
+      </div>
+      <section class="demo-insights" aria-label="Findings from the original Power BI project">
+        <article class="demo-panel demo-insight">
+          <span class="eyebrow">STAYING POWER</span>
+          <strong>69 global Top 10 weeks</strong>
+          <p><em>KPop Demon Hunters</em> stayed on the global chart more than twice as long as Season 1 of <em>Squid Game</em>, which charted for 32 weeks in the same reporting window.</p>
+        </article>
+        <article class="demo-panel demo-insight">
+          <span class="eyebrow">IMDb RATINGS COMPARISON</span>
+          <strong>109M vs. 29M hours</strong>
+          <p>In the original Power BI analysis, films and TV titles rated 8.0 or higher averaged 109 million Top 10 viewing hours. Titles rated below 6.0 averaged 29 million.</p>
+        </article>
+      </section>
+      <details class="demo-panel demo-source">
+        <summary>Sources and methodology</summary>
+        <p>The interactive explorer aggregates the published <a href="https://www.netflix.com/tudum/top10">Netflix weekly Top 10</a> by year, market, and chart entry. It uses the original coursework reporting window and a curated group of 41 shows and films. Genre groups were assigned for the explorer. Each TV season stays separate, and a Top 10 appearance counts one chart week per film or season.</p>
+        <p>Viewing hours cover weeks in the global Top 10. Country charts offer ranks and chart appearances. The original Power BI project matched Netflix titles to <a href="https://developer.imdb.com/non-commercial-datasets/">IMDb</a> by title, type, and year for the ratings comparison shown above.</p>
+      </details>
+    </main>
+    <footer class="footer wrap"><a class="footer-name" href="index.html">Thien Vu <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 58 31 85 15 69 42 100 50 69 58 85 85 58 69 50 100 42 69 15 85 31 58 0 50 31 42 15 15 42 31Z" fill="currentColor"/></svg></a>
+      <p>Curious by nature. Thoughtful by design.</p>
+      <div class="footer-bottom"><span>© 2026 Thien Vu</span><span>New Orleans, Louisiana</span><a href="#main">Back to top ↑</a>
+      </div>
+    </footer>
+  </body>
+</html>
