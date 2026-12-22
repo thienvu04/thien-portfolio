@@ -1,6 +1,6 @@
 # Thien Vu — Personal Portfolio
 
-This personal portfolio was created for the ISDS 4125 Individual Vibe Coding Exercise using Google Antigravity, HTML, and CSS. It includes a Home page with my profile, skills, experience, and contact information; a detailed Resume page; and a Project page describing my contribution to classroom computer preparation and deployment at Sarah T. Reed High School.
+This personal portfolio was created for the ISDS 4125 Individual Vibe Coding Exercise using Google Antigravity, HTML, and CSS. I graduated from Louisiana State University in December 2026 with a B.S. in Information Systems & Analytics. The portfolio showcases my résumé, certifications, classroom technology experience, and Power BI dashboards.
 
 ## Live Website
 
